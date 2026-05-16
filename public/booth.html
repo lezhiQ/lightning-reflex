@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>闪电反应 - 扫码挑战</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+      background: #0a0a0f;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 1.5rem;
+      text-align: center;
+    }
+    .logo { font-size: 4rem; margin-bottom: 0.3rem; }
+    h1 {
+      font-size: 2.8rem;
+      font-weight: 900;
+      background: linear-gradient(to right, #ffe600, #39ff14, #00d4ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 0.3rem;
+    }
+    .subtitle { color: #9ca3af; font-size: 1.1rem; margin-bottom: 0.5rem; }
+    .howto {
+      color: #6b7280;
+      font-size: 0.9rem;
+      margin-bottom: 1.5rem;
+      line-height: 1.6;
+    }
+    .howto span { color: #39ff14; font-weight: 600; }
+    #qrcode {
+      background: white;
+      padding: 20px;
+      border-radius: 20px;
+      margin-bottom: 1rem;
+      box-shadow: 0 0 40px rgba(57, 255, 20, 0.15);
+    }
+    #qrcode img { display: block; }
+    .url {
+      color: #39ff14;
+      font-size: 1rem;
+      font-weight: 600;
+      word-break: break-all;
+      margin-bottom: 1.5rem;
+      opacity: 0.8;
+    }
+    .features {
+      display: flex;
+      gap: 2rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 1rem;
+    }
+    .feature {
+      text-align: center;
+      color: #6b7280;
+      font-size: 0.85rem;
+    }
+    .feature .icon { font-size: 1.5rem; display: block; margin-bottom: 0.2rem; }
+    .footer {
+      color: #4b5563;
+      font-size: 0.8rem;
+      margin-top: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="logo">⚡</div>
+  <h1>闪电反应</h1>
+  <p class="subtitle">Stroop 色彩挑战</p>
+  <p class="howto">
+    <span>①</span> 手机扫码 &nbsp;
+    <span>②</span> 看字的颜色别被字义骗 &nbsp;
+    <span>③</span> 30秒看你能拿多少分
+  </p>
+  <div id="qrcode">
+    <img id="qrImg" src="" alt="QR Code" />
+  </div>
+  <p class="url" id="gameUrl"></p>
+  <div class="features">
+    <div class="feature"><span class="icon">🎮</span>轻量小游戏</div>
+    <div class="feature"><span class="icon">🤖</span>AI脑力鉴定</div>
+    <div class="feature"><span class="icon">🏆</span>排行榜</div>
+    <div class="feature"><span class="icon">📤</span>分享战绩</div>
+  </div>
+  <p class="footer">抖音AI创变者计划2026 · 赛道一 · 互动空间</p>
+
+  <script>
+    var gameUrl = window.location.origin + '/';
+    document.getElementById('gameUrl').textContent = gameUrl;
+    document.getElementById('qrImg').src =
+      'https://api.qrserver.com/v1/create-qr-code/?size=240x240&color=39ff14&bgcolor=0a0a0f&data=' +
+      encodeURIComponent(gameUrl);
+  </script>
+</body>
+</html>
